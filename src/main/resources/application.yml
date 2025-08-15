@@ -1,0 +1,40 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: metadata-service
+
+  cloud:
+    aws:
+      dynamodb:
+        endpoint: ${AWS_ENDPOINT:http://localhost:4566}
+      region:
+        static: us-east-1
+
+app:
+  dynamodb:
+    table-name: ${DYNAMODB_TABLE_NAME:smartdrive-files}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.smartdrive.metadataservice: INFO
+    org.springframework.cloud.aws: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
